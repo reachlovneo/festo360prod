@@ -1,0 +1,5 @@
+{
+  "database": {
+    "rules": "vr-sync-plugin/firebase/database.rules.json"
+  }
+}

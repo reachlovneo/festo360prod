@@ -1660,6 +1660,42 @@
       vrModelZoom = clamp(vrModelZoom + step, 0.4, 3);
       vrPanelModel.scale.setScalar(vrPanelModel.userData.baseScale * vrModelZoom);
     }
+
+    // VR Sync Plugin hook - the VR world panel (showVrWorldPanel) is a second,
+    // entirely separate model viewer from the desktop one (stageElement.vrSyncHooks
+    // in renderModelStage above) - its own rotation/zoom/explode/fullscreen state,
+    // none of it reachable from outside without a hook here either. Unlike the
+    // desktop one, vrPanelModel/vrModelZoom/etc. live in this shared top-level
+    // scope rather than a fresh per-popup closure, so this hook is attached once
+    // and getState() just returns null whenever no VR panel is currently open.
+    window.__vrSyncVrPanelHooks = {
+      getState: function() {
+        if (!vrPanelModel) return null;
+        return {
+          rotationX: vrPanelModel.rotation.x,
+          rotationY: vrPanelModel.rotation.y,
+          zoom: vrModelZoom,
+          exploded: vrModelExploded,
+          fullscreen: vrModelFullscreen,
+        };
+      },
+      setRotation: function(x, y) {
+        if (!vrPanelModel) return;
+        if (typeof x === 'number') vrPanelModel.rotation.x = clamp(x, -1.2, 1.2);
+        if (typeof y === 'number') vrPanelModel.rotation.y = y;
+      },
+      setZoom: function(target) {
+        if (!vrPanelModel || typeof target !== 'number') return;
+        vrModelZoom = clamp(target, 0.4, 3);
+        vrPanelModel.scale.setScalar(vrPanelModel.userData.baseScale * vrModelZoom);
+      },
+      setExploded: function(value) {
+        if (vrPanelModel && Boolean(value) !== vrModelExploded) toggleVrModelExplode();
+      },
+      setFullscreen: function(value) {
+        if (vrPanelModel && Boolean(value) !== vrModelFullscreen) toggleVrModelFullscreen();
+      },
+    };
     function makeHotspotNode(hotspot) {
       const node = document.createElement('button');
       node.type = 'button';
@@ -1872,6 +1908,36 @@
         explodeToggle.addEventListener('click', toggleExplode);
         zoomInBtn.addEventListener('click', onZoomInClick);
         zoomOutBtn.addEventListener('click', onZoomOutClick);
+
+        // VR Sync Plugin hook - root.rotation / modelCamera.position / `exploded`
+        // are all local to this one renderModelStage() call, recreated fresh every
+        // time a model popup opens, so (like the view hook above) there is no way
+        // to read or drive them from outside without a hook living right here.
+        stageElement.vrSyncHooks = {
+          getState: function() {
+            return {
+              rotationX: root.rotation.x,
+              rotationY: root.rotation.y,
+              zoom: modelCamera.position.z,
+              exploded: exploded,
+              fullscreen: stageElement.classList.contains('fullscreen'),
+            };
+          },
+          setRotation: function(x, y) {
+            if (typeof x === 'number') root.rotation.x = clamp(x, -1.2, 1.2);
+            if (typeof y === 'number') root.rotation.y = y;
+          },
+          setZoom: function(z) {
+            if (typeof z === 'number') modelCamera.position.z = clamp(z, 1.4, 8);
+          },
+          setExploded: function(value) {
+            if (Boolean(value) !== exploded) toggleExplode({ stopPropagation: function() {} });
+          },
+          setFullscreen: function(value) {
+            if (Boolean(value) !== stageElement.classList.contains('fullscreen')) toggleFullscreen({ stopPropagation: function() {} });
+          },
+        };
+
         loader.load(modelSource, function(gltf) {
           loadedModel = gltf.scene;
           const box = new ModelTHREE.Box3().setFromObject(loadedModel);
@@ -1930,6 +1996,7 @@
           explodeToggle.removeEventListener('click', toggleExplode);
           zoomInBtn.removeEventListener('click', onZoomInClick);
           zoomOutBtn.removeEventListener('click', onZoomOutClick);
+          stageElement.vrSyncHooks = null;
           renderer.dispose();
         };
       } catch (err) {
@@ -2408,6 +2475,50 @@
     window.addEventListener('fullscreenchange', function() { if (isDesktopVrMode && !document.fullscreenElement) exitDesktopVr(); });
     window.addEventListener('resize', resizeRenderer);
     start();
+
+    // VR Sync Plugin hook - yaw/pitch/fov are function-local `let` bindings,
+    // never reachable from an external script, so there is no way to mirror
+    // the panorama view without a couple of lines living in this same scope.
+    window.__vrSyncViewHooks = {
+      getView: function() { return { yaw: yaw, pitch: pitch, fov: fov }; },
+      setView: function(v) {
+        if (typeof v.yaw === 'number') yaw = v.yaw;
+        if (typeof v.pitch === 'number') pitch = clamp(v.pitch, -75, 75);
+        if (typeof v.fov === 'number') fov = clamp(v.fov, 38, 95);
+        updateCamera();
+      },
+    };
+  </script>
+  <script type="module">
+    // VR Sync Plugin test harness - only active with a ?vrsync= query param,
+    // so the tour behaves exactly as before when loaded normally.
+    import { VRSync } from './vr-sync-plugin/src/index.js';
+    const params = new URLSearchParams(location.search);
+    const role = params.get('vrsync');
+    if (role === 'host' || role === 'viewer') {
+      const badge = document.createElement('div');
+      badge.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#0f766e;color:#fff;font:14px/1.4 system-ui;padding:6px 10px;border-radius:6px;pointer-events:none;';
+      document.body.appendChild(badge);
+      VRSync.init({
+        firebaseConfig: {
+          projectId: 'festo360-vr-sync',
+          appId: '1:397595537354:web:828de91cf6c78cd741e933',
+          storageBucket: 'festo360-vr-sync.firebasestorage.app',
+          apiKey: 'AIzaSyAnxWkRHyspEZr-s_z_VlQLoV14-V5j6Tw',
+          authDomain: 'festo360-vr-sync.firebaseapp.com',
+          messagingSenderId: '397595537354',
+          databaseURL: 'https://festo360-vr-sync-default-rtdb.firebaseio.com',
+        },
+      });
+      if (role === 'host') {
+        badge.textContent = 'VR Sync: starting host...';
+        VRSync.startHost().then(function (id) { badge.textContent = 'VR Sync HOST - code: ' + id; });
+      } else {
+        const sessionId = params.get('session') || '';
+        badge.textContent = 'VR Sync: joining ' + sessionId + '...';
+        VRSync.joinViewer(sessionId).then(function (id) { badge.textContent = 'VR Sync VIEWER - synced to ' + id; });
+      }
+    }
   </script>
 </body>
 </html>
