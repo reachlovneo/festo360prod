@@ -3,22 +3,17 @@
   "id": "sample-industrial-tour",
   "name": "Industrial Facility Demo",
   "createdAt": "2026-07-16T00:00:00.000Z",
-  "updatedAt": "2026-07-31T09:31:38.186Z",
+  "updatedAt": "2026-08-18T16:47:09.016Z",
   "areas": [
     {
       "id": "area-entrance",
-      "name": "Festo Innovation LAB",
+      "name": "Festo Innovation Lab",
       "description": "Visitor entry and orientation."
     },
     {
       "id": "area-warehouse",
-      "name": "Samsung House",
+      "name": "Meeting Hall",
       "description": "Storage and dispatch zones."
-    },
-    {
-      "id": "area-laboratory",
-      "name": "Laboratory",
-      "description": "Testing and equipment areas."
     }
   ],
   "assets": [
@@ -41,138 +36,164 @@
       "relativePath": "images/lab.jpg"
     },
     {
-      "id": "asset-panorama-a35d6a30-5c6c-4ce5-8775-449818d12921",
+      "id": "asset-panorama-697b4a48-2eda-4d4e-b2ed-245f783642a1",
       "name": "photo360 vr.JPG",
       "kind": "panorama",
-      "relativePath": "assets/asset-panorama-a35d6a30-5c6c-4ce5-8775-449818d12921-photo360 vr.JPG",
+      "relativePath": "assets/asset-panorama-697b4a48-2eda-4d4e-b2ed-245f783642a1-photo360 vr.JPG",
       "mimeType": "image/jpeg",
       "sizeBytes": 5375973
     },
     {
-      "id": "asset-object-14920989-a867-4df5-a23a-e591a4a8cbe8",
+      "id": "asset-object-836f8e79-417f-43a9-afbd-75e6bb1c1624",
+      "name": "mfh-valve-exploded (7).glb",
+      "kind": "object",
+      "relativePath": "assets/asset-object-836f8e79-417f-43a9-afbd-75e6bb1c1624-mfh-valve-exploded (7).glb",
+      "mimeType": "application/octet-stream",
+      "sizeBytes": 569408
+    },
+    {
+      "id": "asset-object-687e94a6-e292-46e2-bea2-8ebc89461960",
+      "name": "mfh-valve-exploded (7).glb",
+      "kind": "object",
+      "relativePath": "assets/asset-object-687e94a6-e292-46e2-bea2-8ebc89461960-mfh-valve-exploded (7).glb",
+      "mimeType": "application/octet-stream",
+      "sizeBytes": 569408
+    },
+    {
+      "id": "asset-object-e0a50f28-a649-4849-922a-bb85e107b979",
       "name": "oculus_quest_3.glb",
       "kind": "object",
-      "relativePath": "assets/asset-object-14920989-a867-4df5-a23a-e591a4a8cbe8-oculus_quest_3.glb",
+      "relativePath": "assets/asset-object-e0a50f28-a649-4849-922a-bb85e107b979-oculus_quest_3.glb",
       "mimeType": "application/octet-stream",
       "sizeBytes": 6911188
     },
     {
-      "id": "asset-object-dd261704-a876-469f-96b0-401f70f85ee6",
+      "id": "asset-object-bb43cb13-683b-40ff-9e4f-bfad0a80c327",
       "name": "qled-tv-exploded (3).glb",
       "kind": "object",
-      "relativePath": "assets/asset-object-dd261704-a876-469f-96b0-401f70f85ee6-qled-tv-exploded (3).glb",
+      "relativePath": "assets/asset-object-bb43cb13-683b-40ff-9e4f-bfad0a80c327-qled-tv-exploded (3).glb",
       "mimeType": "application/octet-stream",
       "sizeBytes": 374680
     },
     {
-      "id": "asset-panorama-1fcd6510-ad93-4f5c-9f6e-291d94f21bc7",
-      "name": "Samsung.png",
+      "id": "asset-panorama-15700bad-229a-4220-b572-fc74a0acbe94",
+      "name": "floor1.JPG",
       "kind": "panorama",
-      "relativePath": "assets/asset-panorama-1fcd6510-ad93-4f5c-9f6e-291d94f21bc7-Samsung.png",
-      "mimeType": "image/png",
-      "sizeBytes": 2141379
+      "relativePath": "assets/asset-panorama-15700bad-229a-4220-b572-fc74a0acbe94-floor1.JPG",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 6145761
     }
   ],
   "scenes": [
     {
-      "id": "scene-ef73a879-c168-4936-8f4b-ae3d9238dd33",
+      "id": "scene-7c486567-7203-437b-9eaa-3bc693c4955b",
       "name": "photo360 vr",
       "areaId": "area-entrance",
-      "panoramaAssetId": "asset-panorama-a35d6a30-5c6c-4ce5-8775-449818d12921",
+      "panoramaAssetId": "asset-panorama-697b4a48-2eda-4d4e-b2ed-245f783642a1",
       "initialView": {
-        "yaw": 23.909328704188145,
-        "pitch": 4.045394656441874,
+        "yaw": -72.10449152697835,
+        "pitch": -9.277466176372041,
         "fov": 75
       },
       "hotspots": [
         {
-          "id": "hotspot-2fb1f232-a525-413b-b04b-00cb68860888",
-          "type": "info",
-          "label": "Meta VR",
-          "title": "Meta VR",
-          "description": "Meta quest 3 VR headset 2025 model",
+          "id": "hotspot-bcc78e3c-6970-4393-bb20-cd9a1629ca91",
+          "type": "object",
+          "label": "mfh-valve",
+          "title": "mfh-valve",
+          "description": "",
+          "assetId": "asset-object-687e94a6-e292-46e2-bea2-8ebc89461960",
           "position": {
-            "yaw": -142,
-            "pitch": -9
+            "yaw": 137,
+            "pitch": -12
           },
           "iconSize": 24,
           "aiFacts": [
-            "This is the Meta Quest 3, an advanced virtual reality headset designed for immersive 3D experiences.",
-            "It features high-resolution displays, improved graphics and clear pancake lenses for sharper visuals.",
-            "Its colour passthrough cameras allow users to combine virtual objects with the real environment.",
-            "The wireless controllers and accurate hand tracking make interaction smooth and natural.",
-            "It can be used for gaming, training, virtual tours, product demonstrations and educational experiences."
+            "The Festo MFH-5/3E-1/8-B  is an electrically actuated, 5/3-way solenoid valve designed for pneumatic automation systems with an \"exhausted\" mid-position function. It features a standard G1/8 pneumatic port connection and delivers a nominal flow rate of 1000 l/min. Festo also recommends the newer VUVS-L20-P53E-MD-G18-F7 as a modern functional replacement."
           ],
-          "objectAssetId": "asset-object-14920989-a867-4df5-a23a-e591a4a8cbe8",
-          "iconColor": "#6ed0dd"
+          "iconName": "gear"
         },
         {
-          "id": "hotspot-a9951e8d-8504-4c08-afbf-f3ebf16de1d2",
+          "id": "hotspot-c3e2db86-63ac-43bb-9b75-af29f3b4ccc5",
           "type": "object",
-          "label": "qled-tv-exploded (3)",
-          "title": "qled-tv-exploded (3)",
-          "description": "",
-          "assetId": "asset-object-dd261704-a876-469f-96b0-401f70f85ee6",
+          "label": "Meta_quest_3",
+          "title": "Meta quest 3",
+          "description": "The Meta Quest 3 is a powerful, standalone mixed-reality and virtual-reality headset released in October 2023",
+          "assetId": "asset-object-e0a50f28-a649-4849-922a-bb85e107b979",
           "position": {
-            "yaw": 98,
-            "pitch": 8
+            "yaw": -140,
+            "pitch": -11
           },
           "iconSize": 24,
+          "iconName": "infinity",
           "aiFacts": [
-            "this is samsung tv"
+            "The Meta Quest 3 is a powerful, standalone mixed-reality and virtual-reality headset released in October 2023"
           ]
         },
         {
-          "id": "hotspot-fbe09f77-a6d8-49c7-959d-438518f69330",
+          "id": "hotspot-e8f8dc06-c4c4-4a9c-a791-4e3048699601",
           "type": "text",
           "label": "Wall text",
           "text": "Festo",
-          "subtitle": "Innovation LAB",
-          "textSize": 68,
+          "subtitle": "Innovation Lab",
+          "textSize": 56,
           "textColor": "#60a5fa",
           "textAlign": "center",
           "position": {
             "yaw": 180,
-            "pitch": 5
+            "pitch": 3
           },
-          "iconSize": 44,
+          "iconSize": 24,
           "labelMode": "hidden"
         },
         {
-          "id": "hotspot-45d14af6-6df8-4a1c-8e6f-cb1cc59fc3d1",
+          "id": "hotspot-4acb29f8-dffa-4aa5-a2b8-523208534bdc",
+          "type": "object",
+          "label": "TV",
+          "title": "TV",
+          "description": "",
+          "assetId": "asset-object-bb43cb13-683b-40ff-9e4f-bfad0a80c327",
+          "position": {
+            "yaw": 94,
+            "pitch": 7
+          },
+          "iconSize": 24
+        },
+        {
+          "id": "hotspot-144c1626-f197-4c3d-96cb-a8b1af43bb60",
           "type": "navigation",
-          "label": "Samsung Home",
+          "label": "Meeting Hall",
           "position": {
             "yaw": -59,
-            "pitch": -6
+            "pitch": -5
           },
-          "iconSize": 30,
-          "targetSceneId": "scene-21969157-6eb9-4d72-8b39-101ada7cc8f1",
+          "iconSize": 24,
+          "targetSceneId": "scene-dce5aac2-f53f-4a2f-bf68-cc02e37ca6db",
           "iconName": "pin"
         }
       ]
     },
     {
-      "id": "scene-21969157-6eb9-4d72-8b39-101ada7cc8f1",
-      "name": "Samsung",
+      "id": "scene-dce5aac2-f53f-4a2f-bf68-cc02e37ca6db",
+      "name": "Meeting Hall",
       "areaId": "area-warehouse",
-      "panoramaAssetId": "asset-panorama-1fcd6510-ad93-4f5c-9f6e-291d94f21bc7",
+      "panoramaAssetId": "asset-panorama-15700bad-229a-4220-b572-fc74a0acbe94",
       "initialView": {
-        "yaw": 109.84293807180921,
-        "pitch": -8.87887100331723,
+        "yaw": 0,
+        "pitch": 0,
         "fov": 75
       },
       "hotspots": [
         {
-          "id": "hotspot-692e11de-bc06-4f5f-a8a7-457a37c2a6fd",
+          "id": "hotspot-218f782d-d298-40fc-a17c-1abc9150853b",
           "type": "navigation",
-          "label": "Samsung House",
+          "label": "Lab",
           "position": {
-            "yaw": 147,
-            "pitch": -21
+            "yaw": -73,
+            "pitch": -12
           },
-          "iconSize": 44,
-          "targetSceneId": "scene-ef73a879-c168-4936-8f4b-ae3d9238dd33",
+          "iconSize": 24,
+          "targetSceneId": "scene-7c486567-7203-437b-9eaa-3bc693c4955b",
           "iconName": "pin"
         }
       ]
@@ -185,7 +206,18 @@
     "accentColor": "#f59e0b",
     "hotspotStyle": "circle"
   },
+  "welcomePage": {
+    "enabled": false,
+    "themeId": "minimal",
+    "title": "",
+    "subtitle": "",
+    "buttonLabel": "Enter Tour"
+  },
+  "siteMap": {
+    "mode": "auto",
+    "themeId": "blueprint"
+  },
   "settings": {
-    "startSceneId": "scene-ef73a879-c168-4936-8f4b-ae3d9238dd33"
+    "startSceneId": "scene-7c486567-7203-437b-9eaa-3bc693c4955b"
   }
 }
