@@ -3,17 +3,16 @@
   "id": "sample-industrial-tour",
   "name": "Industrial Facility Demo",
   "createdAt": "2026-07-16T00:00:00.000Z",
-  "updatedAt": "2026-08-19T16:40:22.438Z",
+  "updatedAt": "2026-08-20T16:39:22.892Z",
   "areas": [
     {
-      "id": "area-entrance",
-      "name": "Festo Innovation Lab",
-      "description": "Visitor entry and orientation."
+      "id": "area-laboratory",
+      "name": "Festo Innovation",
+      "description": "Testing and equipment areas."
     },
     {
-      "id": "area-warehouse",
-      "name": "Meeting Hall",
-      "description": "Storage and dispatch zones."
+      "id": "area-341bf9aa-87fd-4cb6-a453-a02357917fb5",
+      "name": "Hall"
     }
   ],
   "assets": [
@@ -36,152 +35,58 @@
       "relativePath": "images/lab.jpg"
     },
     {
-      "id": "asset-panorama-e86a907a-cf0e-4669-97a5-2b3a01b8a94b",
+      "id": "asset-panorama-29207e7f-7c44-41ae-83a3-e5896276127a",
       "name": "photo360 vr.JPG",
       "kind": "panorama",
-      "relativePath": "assets/asset-panorama-e86a907a-cf0e-4669-97a5-2b3a01b8a94b-photo360 vr.JPG",
+      "relativePath": "assets/asset-panorama-29207e7f-7c44-41ae-83a3-e5896276127a-photo360 vr.JPG",
       "mimeType": "image/jpeg",
       "sizeBytes": 5375973
     },
     {
-      "id": "asset-object-1e9e84b1-ada3-4928-ba15-625658135432",
-      "name": "qled-tv-exploded (3).glb",
-      "kind": "object",
-      "relativePath": "assets/asset-object-1e9e84b1-ada3-4928-ba15-625658135432-qled-tv-exploded (3).glb",
-      "mimeType": "application/octet-stream",
-      "sizeBytes": 374680
-    },
-    {
-      "id": "asset-object-a7a8f7ff-4b7b-4364-8932-d252a680e92d",
+      "id": "asset-object-3da37269-dc09-4d9b-a44c-de6e30018dd0",
       "name": "oculus_quest_3.glb",
       "kind": "object",
-      "relativePath": "assets/asset-object-a7a8f7ff-4b7b-4364-8932-d252a680e92d-oculus_quest_3.glb",
+      "relativePath": "assets/asset-object-3da37269-dc09-4d9b-a44c-de6e30018dd0-oculus_quest_3.glb",
       "mimeType": "application/octet-stream",
       "sizeBytes": 6911188
     },
     {
-      "id": "asset-object-2d264b9f-e3d8-4426-ae6d-a089c88623d0",
+      "id": "asset-object-6117acea-88a7-48b3-a3f9-5c7a531ae7bd",
       "name": "mfh-valve-exploded (7).glb",
       "kind": "object",
-      "relativePath": "assets/asset-object-2d264b9f-e3d8-4426-ae6d-a089c88623d0-mfh-valve-exploded (7).glb",
+      "relativePath": "assets/asset-object-6117acea-88a7-48b3-a3f9-5c7a531ae7bd-mfh-valve-exploded (7).glb",
       "mimeType": "application/octet-stream",
       "sizeBytes": 569408
     },
     {
-      "id": "asset-object-80731ba2-6c11-4b33-af04-0e7518458fa5",
+      "id": "asset-object-ff629c29-be63-4f20-a35a-26d243164dfc",
       "name": "qled-tv-exploded (3).glb",
       "kind": "object",
-      "relativePath": "assets/asset-object-80731ba2-6c11-4b33-af04-0e7518458fa5-qled-tv-exploded (3).glb",
+      "relativePath": "assets/asset-object-ff629c29-be63-4f20-a35a-26d243164dfc-qled-tv-exploded (3).glb",
       "mimeType": "application/octet-stream",
       "sizeBytes": 374680
     },
     {
-      "id": "asset-panorama-a1a21ac8-1097-4b4a-a7de-1e230b17bf7b",
+      "id": "asset-panorama-23281800-ef95-434e-8767-9185929f0d5b",
       "name": "floor1.JPG",
       "kind": "panorama",
-      "relativePath": "assets/asset-panorama-a1a21ac8-1097-4b4a-a7de-1e230b17bf7b-floor1.JPG",
+      "relativePath": "assets/asset-panorama-23281800-ef95-434e-8767-9185929f0d5b-floor1.JPG",
       "mimeType": "image/jpeg",
       "sizeBytes": 6145761
+    },
+    {
+      "id": "asset-panorama-81b1fb28-fe3b-404e-8ac9-82fc563d49c9",
+      "name": "Generated Panorama 3",
+      "kind": "panorama",
+      "relativePath": "images/generated-panorama-3.jpg"
     }
   ],
   "scenes": [
     {
-      "id": "scene-75f7dca6-c59a-45b0-a52e-c4fa717c492e",
-      "name": "photo360 vr",
-      "areaId": "area-entrance",
-      "panoramaAssetId": "asset-panorama-e86a907a-cf0e-4669-97a5-2b3a01b8a94b",
-      "initialView": {
-        "yaw": -97.90666964101138,
-        "pitch": 1.1782209631075253,
-        "fov": 75
-      },
-      "hotspots": [
-        {
-          "id": "hotspot-a067f7a8-8162-471b-afee-4a8e511cae66",
-          "type": "object",
-          "label": "Meta_quest_3",
-          "title": "Meta_quest_3",
-          "description": "The Meta Quest 3 is a powerful, standalone mixed-reality and virtual-reality headset released in October 2023",
-          "assetId": "asset-object-a7a8f7ff-4b7b-4364-8932-d252a680e92d",
-          "position": {
-            "yaw": -141,
-            "pitch": -10
-          },
-          "iconSize": 24,
-          "aiFacts": [
-            "The Meta Quest 3 is a powerful, standalone mixed-reality and virtual-reality headset released in October 2023"
-          ],
-          "iconName": "infinity"
-        },
-        {
-          "id": "hotspot-b689a8b5-e126-4f0e-8853-6d49f2b92424",
-          "type": "text",
-          "label": "Wall text",
-          "text": "Festo",
-          "subtitle": "Innovation Lab",
-          "textSize": 56,
-          "textColor": "#60a5fa",
-          "textAlign": "center",
-          "position": {
-            "yaw": 180,
-            "pitch": 7
-          },
-          "iconSize": 44,
-          "labelMode": "hidden"
-        },
-        {
-          "id": "hotspot-15ed30a9-f7d1-4f2b-8b8c-4e8c22878f0d",
-          "type": "object",
-          "label": "mfh-valve",
-          "title": "MFH Valve",
-          "description": "Festo MFH Valve",
-          "assetId": "asset-object-2d264b9f-e3d8-4426-ae6d-a089c88623d0",
-          "position": {
-            "yaw": 137,
-            "pitch": -11
-          },
-          "iconSize": 24,
-          "aiFacts": [
-            "The Festo MFH-5/3E-1/8-B is an electrically actuated, 5/3-way solenoid valve designed for pneumatic automation systems with an \"exhausted\" mid-position function. It features a standard G1/8 pneumatic port connection and delivers a nominal flow rate of 1000 l/min. Festo also recommends the newer VUVS-L20-P53E-MD-G18-F7 as a modern functional replacement."
-          ],
-          "iconName": "gear"
-        },
-        {
-          "id": "hotspot-63e0edd3-1ac1-4ae5-b550-e38e3672e06d",
-          "type": "object",
-          "label": "qled-tv-exploded (3)",
-          "title": "TV",
-          "description": "Samsung TV",
-          "assetId": "asset-object-80731ba2-6c11-4b33-af04-0e7518458fa5",
-          "position": {
-            "yaw": 95,
-            "pitch": 7
-          },
-          "iconSize": 24,
-          "iconName": "sound",
-          "aiFacts": [
-            "Samsung TV"
-          ]
-        },
-        {
-          "id": "hotspot-d2f90e36-d3ac-4d08-9097-a2ee10aa3c4f",
-          "type": "navigation",
-          "label": "Navigation",
-          "position": {
-            "yaw": -59,
-            "pitch": -6
-          },
-          "iconSize": 24,
-          "targetSceneId": "scene-d5666962-62e6-4dc2-bcc8-546316a8ea42",
-          "iconName": "pin"
-        }
-      ]
-    },
-    {
-      "id": "scene-d5666962-62e6-4dc2-bcc8-546316a8ea42",
-      "name": "floor1",
-      "areaId": "area-warehouse",
-      "panoramaAssetId": "asset-panorama-a1a21ac8-1097-4b4a-a7de-1e230b17bf7b",
+      "id": "scene-0a85be35-b167-4bcc-99c6-da806463bcbe",
+      "name": "Meta Lab",
+      "areaId": "area-laboratory",
+      "panoramaAssetId": "asset-panorama-29207e7f-7c44-41ae-83a3-e5896276127a",
       "initialView": {
         "yaw": 0,
         "pitch": 0,
@@ -189,15 +94,100 @@
       },
       "hotspots": [
         {
-          "id": "hotspot-290bd0b7-838f-4926-970b-a7b6d09ca97d",
-          "type": "navigation",
-          "label": "photo360 vr",
+          "id": "hotspot-fcc124b6-dc6f-4a09-bb5b-358ee0420708",
+          "type": "object",
+          "label": "oculus_quest_3",
+          "title": "Meta Quest 3",
+          "description": "",
+          "assetId": "asset-object-3da37269-dc09-4d9b-a44c-de6e30018dd0",
           "position": {
-            "yaw": -75,
-            "pitch": -12
+            "yaw": -139,
+            "pitch": -9
           },
           "iconSize": 24,
-          "targetSceneId": "scene-75f7dca6-c59a-45b0-a52e-c4fa717c492e",
+          "iconName": "infinity"
+        },
+        {
+          "id": "hotspot-b4eece1d-159c-4efa-b819-ad07c2fdd313",
+          "type": "text",
+          "label": "Wall text",
+          "text": "Festo",
+          "subtitle": "Meta Lab 360",
+          "textSize": 56,
+          "textColor": "#60a5fa",
+          "textAlign": "center",
+          "position": {
+            "yaw": 180,
+            "pitch": 4
+          },
+          "iconSize": 46,
+          "labelMode": "hidden"
+        },
+        {
+          "id": "hotspot-5e405357-179c-45e4-8fac-01d680ad753c",
+          "type": "object",
+          "label": "MFH-valve",
+          "title": "MFH-valve",
+          "description": "",
+          "assetId": "asset-object-6117acea-88a7-48b3-a3f9-5c7a531ae7bd",
+          "position": {
+            "yaw": 139,
+            "pitch": -10
+          },
+          "iconSize": 24,
+          "iconName": "gear"
+        },
+        {
+          "id": "hotspot-1aab5a5c-c736-4b8c-a1d5-0ee3fb0c4d03",
+          "type": "object",
+          "label": "TV",
+          "title": "Samsung TV",
+          "description": "",
+          "assetId": "asset-object-ff629c29-be63-4f20-a35a-26d243164dfc",
+          "position": {
+            "yaw": 92,
+            "pitch": 8
+          },
+          "iconSize": 24,
+          "aiFacts": [
+            "Samsung TV"
+          ]
+        },
+        {
+          "id": "hotspot-0e1ef38c-9a26-429f-9897-468bfe14e9a5",
+          "type": "navigation",
+          "label": "Hall",
+          "position": {
+            "yaw": -59,
+            "pitch": -6
+          },
+          "iconSize": 24,
+          "targetSceneId": "scene-f914c28e-8894-49b9-a720-4d6fcf5be0a6",
+          "iconName": "pin"
+        }
+      ]
+    },
+    {
+      "id": "scene-f914c28e-8894-49b9-a720-4d6fcf5be0a6",
+      "name": "Hall",
+      "areaId": "area-341bf9aa-87fd-4cb6-a453-a02357917fb5",
+      "panoramaAssetId": "asset-panorama-23281800-ef95-434e-8767-9185929f0d5b",
+      "initialView": {
+        "yaw": -60.042330809936196,
+        "pitch": -5.1030193730096345,
+        "fov": 75
+      },
+      "hotspots": [
+        {
+          "id": "hotspot-9ac03011-b6f9-45db-b4fb-1f6174d74e26",
+          "type": "navigation",
+          "label": "Meta Lab",
+          "position": {
+            "yaw": -72,
+            "pitch": -11
+          },
+          "iconSize": 24,
+          "targetSceneId": "scene-0a85be35-b167-4bcc-99c6-da806463bcbe",
           "iconName": "pin"
         }
       ]
@@ -222,6 +212,6 @@
     "themeId": "blueprint"
   },
   "settings": {
-    "startSceneId": "scene-75f7dca6-c59a-45b0-a52e-c4fa717c492e"
+    "startSceneId": "scene-f914c28e-8894-49b9-a720-4d6fcf5be0a6"
   }
 }
